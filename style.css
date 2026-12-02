@@ -1,0 +1,323 @@
+/* CSS Reset */
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  width: 90%;
+  margin: 50px auto;
+}
+
+.box {
+  background-color: rgb(205 217 255);
+  width: 200px;
+  height: 100px;
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+h2 {
+  margin: 20px 0;
+}
+
+/* Transition */
+.transition-basic {
+  transition-property: background-color;
+  transition-duration: 2s;
+}
+
+.transition-basic:hover {
+  background-color: blueviolet;
+}
+
+/* Transition-timing-function */
+
+.ease-in {
+  transition-timing-function: ease-in;
+}
+
+.ease-out {
+  transition-timing-function: ease-out;
+}
+
+.ease {
+  transition-timing-function: ease;
+}
+
+.linear {
+  transition-timing-function: linear;
+}
+
+.cubic-bezier {
+  transition-timing-function: cubic-bezier(0.11, -0.63, 1, 0.14);
+}
+
+.timing-function-container div {
+  transition-property: width;
+  transition-duration: 2s;
+}
+
+.timing-function-container:hover div {
+  width: 500px;
+}
+
+/* transition-delay */
+.transition-delay {
+  transition-property: background-color color;
+  transition-duration: 2s;
+  transition-delay: 1s;
+}
+
+.transition-delay:hover {
+  background-color: chartreuse;
+  color: blueviolet;
+}
+
+/* transition shorthand */
+.transition-shorthand {
+  /* transition-property: background-color;
+  transition-duration: 5s;
+  transition-timing-function: ease;
+  transition-delay: 1s; */
+
+  transition: background-color 5s ease 1s;
+}
+
+.transition-shorthand:hover {
+  background-color: tomato;
+}
+
+/* Transform */
+/* translate */
+.translate {
+  transition: transform 2s;
+}
+
+.translate:hover {
+  transform: translate(50px, 100px);
+  /* transform: translateX(50px);
+  transform: translateY(100px); */
+}
+
+/* scale */
+.scale {
+  transition: transform 2s;
+}
+
+.scale:hover {
+  transform: scale(1.1);
+}
+
+/* rotate */
+.rotate {
+  transition: transform 0.5s;
+}
+
+.rotate:hover {
+  transform: rotate(-360deg);
+}
+
+/* skew */
+.skew {
+  transition: transform 1s;
+}
+
+.skew:hover {
+  transform: skew(30deg, 30deg);
+}
+
+/* Animation */
+/* keyframes from / to */
+.from-to {
+  animation-name: move;
+  animation-duration: 2s;
+  animation-timing-function: ease-in-out;
+  animation-delay: 1s;
+}
+
+@keyframes move {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(200px);
+  }
+}
+
+/* percentages */
+.percentages {
+  animation-name: move-with-percent;
+  animation-duration: 2s;
+  animation-delay: 1s;
+  animation-timing-function: linear;
+}
+
+@keyframes move-with-percent {
+  0% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(200px);
+  }
+
+  75% {
+    transform: translateY(-200px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Animation Iteration and Direction */
+
+.iteration {
+  animation-name: color-change;
+  animation-duration: 5s;
+  animation-timing-function: ease;
+  animation-delay: 1s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes color-change {
+  0% {
+    background-color: red;
+  }
+
+  50% {
+    background-color: green;
+  }
+
+  100% {
+    background-color: blue;
+  }
+}
+
+/* Animation Shorthand */
+
+.animation-shorthand {
+  /* name duration timing-function delay iteration-count direction */
+
+  animation: move-it 3s ease 1s infinite alternate;
+}
+
+@keyframes move-it {
+  0% {
+    transform: translate(0px) rotate(0deg) scale(0-5);
+    background-color: red;
+  }
+
+  50% {
+    transform: translate(200px) rotate(360deg) scale(0.3);
+    background-color: chartreuse;
+  }
+
+  100% {
+    transform: translate(-100px) rotate(-360deg) scale(0.2);
+    background-color: blueviolet;
+  }
+}
+
+/* Transition underline */
+
+nav {
+  background-color: #0d6efd;
+  height: 60px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+nav ul {
+  list-style-type: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav li {
+  position: relative;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 10px;
+  position: relative;
+  transition: color 0.3s ease;
+  display: inline-block;
+}
+
+nav a:hover {
+  color: #4db5e7;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background-color: #4db5e7;
+  transition: width 0.5s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* 3d flipcard */
+
+.flip-card {
+  width: 9rem;
+  height: 9rem;
+  perspective: 50rem;
+}
+
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.7s ease;
+}
+
+.flip-card:hover .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card .front,
+.flip-card .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+}
+
+.front {
+  background-image: url(images/cat1.jpg);
+  background-size: cover;
+}
+
+.back {
+  background-image: url(images/cat2.jpg);
+  transform: rotateY(180deg);
+  background-size: cover;
+}
